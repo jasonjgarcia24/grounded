@@ -25,7 +25,7 @@ Build a command-line Retrieval-Augmented Generation (RAG) system over a personal
 | Retrieval math | NumPy | ≥1.26 | Dense + BM25 impl |
 | Storage | SQLite | stdlib | Chunk metadata, joins |
 | Vectors | NumPy `.npy` | — | Memory-mapped on load |
-| Embeddings | Voyage | `voyage-3` | Committed default (see [ADR 0001](adr/0001-embedding-model-default.md)); `voyage-multilingual-2` A/B in Phase 7 |
+| Embeddings | Voyage (direct HTTP via `httpx`) | `voyage-3` | Committed default per [ADR 0001](adr/0001-embedding-model-default.md); SDK skipped per [ADR 0002](adr/0002-voyage-direct-http.md); `voyage-multilingual-2` A/B in Phase 7 |
 | Generation | Anthropic | `claude-sonnet-4-6` | Opus opt-in via `--model` |
 | Re-rank (polish tier) | Voyage rerank or `bge-reranker-base` | — | Undecided, see Open Questions |
 | Tests | pytest | ≥8 | |
