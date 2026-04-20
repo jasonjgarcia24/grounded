@@ -327,6 +327,7 @@ Gated: only start Phase 7 after MVP is tagged and at least one interview-ready s
 - [ ] **7.4** README architecture diagram + worked-example GIF or screenshot sequence from the synthetic fixture.
 - [ ] **7.5** Expand `evals/golden/mini.json` to 10 Q&As and publish the eval table into the README.
 - [ ] **7.6** Optional: GitHub Actions workflow running `ruff` + `pytest` + `grounded eval evals/golden/mini.json` on PR.
+- [ ] **7.7** Embedding-model A/B: re-embed ≤500-chunk subset with `voyage-multilingual-2`; run the golden set against both; apply the flip gate in [ADR 0001](docs/adr/0001-embedding-model-default.md); append an "A/B result" section to that ADR regardless of outcome.
 
 ### Checkpoint — Portfolio v1
 - [ ] Public repo passes CI (if 7.6 shipped).
@@ -350,7 +351,7 @@ Gated: only start Phase 7 after MVP is tagged and at least one interview-ready s
 
 Inherited from `docs/SPEC.md` — resolve before the tasks they block:
 
-- **Embed model for multilingual mailbox** — blocks Task 4.1. Run 3-query shootout on a representative subset.
+- ~~Embed model for multilingual mailbox~~ — **Resolved** in [ADR 0001](docs/adr/0001-embedding-model-default.md): default Voyage `voyage-3`; multilingual A/B scheduled as Phase 7.7.
 - **Re-ranking placement** — blocks Phase 7.2. Default: polish tier; revisit if hybrid recall@5 is below a published baseline.
 - **Sensitive-thread filtering config location** — blocks Task 1.2. Default: `.mbox_excludes` (patterns only, committable example) + `.mbox_excludes.personal` (gitignored).
 - **Deterministic chunk IDs across re-ingests** — resolved in this plan: yes, SHA1-based.

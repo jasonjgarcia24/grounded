@@ -25,7 +25,7 @@ Build a command-line Retrieval-Augmented Generation (RAG) system over a personal
 | Retrieval math | NumPy | ≥1.26 | Dense + BM25 impl |
 | Storage | SQLite | stdlib | Chunk metadata, joins |
 | Vectors | NumPy `.npy` | — | Memory-mapped on load |
-| Embeddings | Voyage | `voyage-3` | Default; OpenAI fallback path |
+| Embeddings | Voyage | `voyage-3` | Committed default (see [ADR 0001](adr/0001-embedding-model-default.md)); `voyage-multilingual-2` A/B in Phase 7 |
 | Generation | Anthropic | `claude-sonnet-4-6` | Opus opt-in via `--model` |
 | Re-rank (polish tier) | Voyage rerank or `bge-reranker-base` | — | Undecided, see Open Questions |
 | Tests | pytest | ≥8 | |
@@ -197,7 +197,7 @@ Portfolio polish tier:
 
 ## Open Questions
 
-1. **Embedding model for a multilingual-ish mailbox** (Jason's has Hebrew and Spanish threads) — `voyage-3` default is English-strong but multilingual-capable; `voyage-3-multilingual` is a candidate. Run a 3-query empirical shootout on a representative 200-message subset before committing the default.
+1. ~~Embedding model for a multilingual-ish mailbox~~ — **Resolved 2026-04-20** in [ADR 0001](adr/0001-embedding-model-default.md). Default: Voyage `voyage-3`. A `voyage-multilingual-2` A/B is scheduled for Phase 7 with an explicit flip gate documented in the ADR.
 2. **Re-ranking placement** — MVP table or polish tier? Default: polish tier, but willing to pull in if MVP hybrid recall@5 is embarrassingly below a published hybrid-RAG baseline.
 3. **Sensitive-thread filtering** — Meta separation docs, medical, severance. Default plan: a `.mbox_excludes` config file listing sender and subject regex patterns; messages matching any pattern are dropped pre-chunking. Filter must be applied before text ever reaches a chunk row. Decision needed on whether excludes live in a committed file (patterns only, no content) or gitignored entirely.
 4. **Chunk ID stability across re-ingests** — should chunk IDs be deterministic hashes of message-id + offset, or monotonically assigned? Deterministic hashes preserve golden-set references across re-ingests; monotonic is simpler. Default to deterministic.
