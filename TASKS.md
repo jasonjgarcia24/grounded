@@ -38,17 +38,17 @@ Scaffold (pyproject, CLI skeleton, tests)
 
 ### Phase 0: Scaffolding
 
-#### Task 0.1: Initialize Python project + uv workspace
+#### Task 0.1: Initialize Python project + uv workspace ✅ *completed 2026-04-20*
 - **Description:** Create `pyproject.toml` with project metadata, dependency pins, ruff + pytest config, and a `grounded` console-script entry point. Initialize `uv` venv.
 - **Acceptance:**
-  - [ ] `uv sync` creates `.venv/` and installs declared deps (anthropic, voyageai, numpy, pytest, ruff).
-  - [ ] `grounded --help` prints a stub help message.
-  - [ ] `pyproject.toml` contains no `langchain|llama[_-]index|haystack` substrings.
+  - [x] `uv sync` creates `.venv/` and installs declared deps (anthropic, httpx, numpy, pytest, ruff). *(`voyageai` SDK dropped per [ADR 0002](docs/adr/0002-voyage-direct-http.md) — Voyage called directly via `httpx`.)*
+  - [x] `grounded --help` prints a stub help message.
+  - [x] `pyproject.toml` + `uv.lock` contain no `langchain|llama[_-]index|haystack` substrings.
 - **Verify:**
-  - [ ] `uv sync && grounded --help` succeeds.
-  - [ ] `grep -Ei 'langchain|llama[_-]index|haystack' pyproject.toml || echo "clean"` prints `clean`.
+  - [x] `uv sync && uv run grounded --help` succeeds.
+  - [x] `grep -Ei 'langchain|llama[_-]index|haystack' pyproject.toml uv.lock || echo "clean"` prints `clean`.
 - **Dependencies:** None.
-- **Files:** `pyproject.toml`, `.python-version`, `src/grounded/__init__.py`, `src/grounded/__main__.py`.
+- **Files:** `pyproject.toml`, `.python-version`, `src/grounded/__init__.py`, `src/grounded/__main__.py`, `uv.lock`.
 - **Scope:** S.
 
 #### Task 0.2: CLI skeleton with subcommand dispatch
